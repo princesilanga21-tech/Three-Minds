@@ -2,127 +2,513 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>THREE MINDS</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 22px;
-      background: #182438;
-      border-bottom: 1px solid #304057;
-    }
-    header h1 { margin: 0; letter-spacing: 2px; }
-    header p { color: #9eacc2; margin-bottom: 0; }
-    main {
-      max-width: 700px;
-      margin: auto;
-      padding: 18px;
-    }
-    .members {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .member {
-      flex: 1;
-      padding: 14px 5px;
-      text-align: center;
-      border-radius: 12px;
-      font-weight: bold;
-    }
-    .chat {
-      min-height: 300px;
-      padding: 15px;
-      background: #182438;
-      border-radius: 15px;
-      margin-bottom: 15px;
-    }
-    .message {
-      padding: 12px;
-      margin: 10px 0;
-      border-radius: 12px;
-      background: #293951;
-      overflow-wrap: anywhere;
-    }
-    .you { background: #344b82; }
-    .name { font-size: 13px; color: #aebfff; }
-    .composer { display: flex; gap: 8px; }
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 14px;
-      border: 1px solid #43516a;
-      border-radius: 10px;
-      background: #182438;
-      color: white;
-    }
-    button {
-      padding: 14px;
-      border: 0;
-      border-radius: 10px;
-      background: #6579e8;
-      color: white;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1120">
+<title>THREE MINDS</title>
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#121d30;
+  --panel2:#1a2940;
+  --line:#263650;
+  --text:#edf3ff;
+  --muted:#899ab5;
+  --blue:#6594ff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+.app {
+  max-width:1050px;
+  min-height:100vh;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  border-left:1px solid #17243a;
+  border-right:1px solid #17243a;
+}
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 22px;
+  background:#111b2d;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo {
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#5279ed,#9b70ed);
+  font-size:21px;
+}
+h1 {
+  font-size:19px;
+  letter-spacing:2px;
+  margin:0;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+.status {
+  color:#64d6a1;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.dot {
+  width:7px;height:7px;
+  background:#64d6a1;
+  border-radius:50%;
+}
+main {
+  width:100%;
+  max-width:820px;
+  margin:auto;
+  padding:22px 18px 15px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+.section-heading h2 {
+  font-size:12px;
+  letter-spacing:1.5px;
+  color:#a9bad4;
+  margin:0;
+}
+.demo-label {
+  font-size:10px;
+  color:#f4c77c;
+  background:#382e21;
+  padding:6px 9px;
+  border-radius:20px;
+}
+.members {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:19px;
+}
+.member {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.avatar {
+  width:36px;height:36px;
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-size:17px;
+  flex-shrink:0;
+}
+.chatgpt {background:#234b83}
+.claude {background:#70442f}
+.gemini {background:#215c53}
+.member-name {
+  font-size:12px;
+  font-weight:bold;
+}
+.member-role {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.chat {
+  flex:1;
+  min-height:330px;
+  max-height:55vh;
+  overflow-y:auto;
+  background:#101a2b;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:17px;
+  scroll-behavior:smooth;
+}
+.welcome {
+  min-height:290px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:var(--muted);
+}
+.welcome-icon {
+  font-size:37px;
+  margin-bottom:12px;
+}
+.welcome h3 {
+  color:var(--text);
+  font-size:17px;
+  margin:0 0 7px;
+}
+.welcome p {
+  font-size:12px;
+  max-width:260px;
+  line-height:1.6;
+}
+.message {
+  display:flex;
+  flex-direction:column;
+  margin:14px 0;
+  animation:appear .3s ease both;
+}
+@keyframes appear {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.message.you {align-items:flex-end}
+.message.ai {align-items:flex-start}
+.sender {
+  font-size:11px;
+  font-weight:bold;
+  margin:0 0 6px 4px;
+}
+.sender.user-name {color:#9bb9ff}
+.sender.chatgpt-name {color:#76a8ff}
+.sender.claude-name {color:#e4a47e}
+.sender.gemini-name {color:#72d8b7}
+.bubble {
+  max-width:85%;
+  padding:12px 14px;
+  border-radius:14px;
+  background:#202f47;
+  color:#e7efff;
+  font-size:13px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.you .bubble {
+  background:#344f89;
+  border-bottom-right-radius:4px;
+}
+.ai .bubble {
+  border-bottom-left-radius:4px;
+}
+.time {
+  color:#74849d;
+  font-size:9px;
+  margin:5px 4px 0;
+}
+.typing {
+  display:flex;
+  gap:4px;
+  align-items:center;
+}
+.typing span {
+  width:5px;height:5px;
+  background:#9bb3d7;
+  border-radius:50%;
+  animation:bounce .8s infinite alternate;
+}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes bounce {
+  to {transform:translateY(-5px);opacity:.4}
+}
+.composer-wrap {
+  margin-top:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:10px;
+  border-radius:16px;
+}
+.composer {
+  display:flex;
+  gap:9px;
+}
+input {
+  flex:1;
+  min-width:0;
+  border:1px solid #30425e;
+  background:#0d1727;
+  color:white;
+  outline:none;
+  border-radius:11px;
+  padding:13px;
+  font-size:13px;
+}
+input:focus {border-color:#6689ed}
+.send {
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(135deg,#587eeb,#8269df);
+  color:white;
+  padding:0 18px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+.send:active {transform:scale(.94)}
+.composer-note {
+  font-size:9px;
+  color:#7788a3;
+  margin:8px 3px 0;
+}
+.actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+.clear {
+  color:#91a2bd;
+  background:transparent;
+  border:1px solid #2b3b55;
+  border-radius:8px;
+  padding:8px 11px;
+  font-size:10px;
+}
+footer {
+  text-align:center;
+  padding:16px;
+  font-size:10px;
+  color:#687993;
+}
+@media(max-width:540px) {
+  header {padding:15px}
+  main {padding:17px 12px}
+  .member {padding:10px 6px;flex-direction:column;text-align:center;gap:6px}
+  .member-role {font-size:9px}
+  .chat {min-height:300px;padding:12px}
+  .bubble {max-width:92%}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>THREE MINDS</h1>
-    <p>Three AI Minds. One Conversation.</p>
-  </header>
+<div class="app">
 
-  <main>
-    <h3>YOUR AI MEMBERS</h3>
-    <div class="members">
-      <div class="member" style="background:#2457a6">ChatGPT</div>
-      <div class="member" style="background:#a45e3f">Claude</div>
-      <div class="member" style="background:#27836b">Gemini</div>
+<header>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>THREE MINDS</h1>
+      <div class="subtitle">Three AI Minds. One Conversation.</div>
+    </div>
+  </div>
+  <div class="status"><span class="dot"></span>Prototype</div>
+</header>
+
+<main>
+
+  <div class="section-heading">
+    <h2>YOUR AI MEMBERS</h2>
+    <span class="demo-label">DEMO MODE</span>
+  </div>
+
+  <div class="members">
+    <div class="member">
+      <div class="avatar chatgpt">✧</div>
+      <div>
+        <div class="member-name">ChatGPT</div>
+        <div class="member-role">Planner</div>
+      </div>
     </div>
 
-    <div class="chat" id="chat">
-      <p style="color:#9eacc2">Welcome to your AI group chat!</p>
+    <div class="member">
+      <div class="avatar claude">✳</div>
+      <div>
+        <div class="member-name">Claude</div>
+        <div class="member-role">Reviewer</div>
+      </div>
     </div>
 
+    <div class="member">
+      <div class="avatar gemini">◇</div>
+      <div>
+        <div class="member-name">Gemini</div>
+        <div class="member-role">Analyst</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">✦</div>
+      <h3>Welcome to Three Minds</h3>
+      <p>Start a conversation with your three AI members. This is currently a simulated prototype.</p>
+    </div>
+  </div>
+
+  <div class="composer-wrap">
     <div class="composer">
-      <input id="message" placeholder="Message the group...">
-      <button onclick="sendMessage()">SEND</button>
+      <input id="message" type="text"
+        placeholder="Message the group..."
+        autocomplete="off">
+      <button class="send" id="sendBtn" onclick="sendMessage()">SEND ➤</button>
     </div>
-  </main>
+    <div class="composer-note">
+      Press Enter to send · Demo responses only
+    </div>
+  </div>
 
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("message");
-      const chat = document.getElementById("chat");
-      const value = input.value.trim();
+  <div class="actions">
+    <button class="clear" onclick="clearChat()">↻ Clear conversation</button>
+  </div>
 
-      if (!value) return;
+</main>
 
-      const safe = value.replace(/[&<>"']/g, c =>
-        ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
-      );
+<footer>
+  THREE MINDS · YOUR PERSONAL AI WORKSPACE
+</footer>
 
-      chat.innerHTML += `
-        <div class="message you">
-          <div class="name">YOU</div>${safe}
-        </div>
-        <div class="message">
-          <div class="name">THREE MINDS</div>
-          Prototype message received! Real AI connections coming soon.
-        </div>
-      `;
+</div>
 
-      input.value = "";
-      chat.scrollTop = chat.scrollHeight;
-    }
-  </script>
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const sendBtn = document.getElementById("sendBtn");
+
+let busy = false;
+
+const members = [
+  {
+    name:"ChatGPT",
+    className:"chatgpt-name",
+    response:(message) =>
+      "My initial perspective: Let's break this down into clear steps. First, understand the goal, then identify the best approach, and finally test the result.\n\nYour message: " + message
+  },
+  {
+    name:"Claude",
+    className:"claude-name",
+    response:(message) =>
+      "I'd like to examine the idea carefully. We should consider possible weaknesses, simplify anything unnecessary, and make sure the solution actually meets the goal.\n\nI'm responding to: " + message
+  },
+  {
+    name:"Gemini",
+    className:"gemini-name",
+    response:(message) =>
+      "Here's another perspective: We can explore alternative approaches and compare their advantages before choosing what works best.\n\nRegarding your message: " + message
+  }
+];
+
+function addMessage(name, className, text, isUser=false) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "message " + (isUser ? "you" : "ai");
+
+  const sender = document.createElement("div");
+  sender.className = "sender " + className;
+  sender.textContent = name;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  const time = document.createElement("div");
+  time.className = "time";
+  time.textContent = new Date().toLocaleTimeString([], {
+    hour:"2-digit", minute:"2-digit"
+  });
+
+  wrapper.append(sender,bubble,time);
+  chat.appendChild(wrapper);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function showTyping(member) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "message ai";
+
+  const sender = document.createElement("div");
+  sender.className = "sender " + member.className;
+  sender.textContent = member.name + " is thinking";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble typing";
+  bubble.innerHTML = "<span></span><span></span><span></span>";
+
+  wrapper.append(sender,bubble);
+  chat.appendChild(wrapper);
+  chat.scrollTop = chat.scrollHeight;
+
+  return wrapper;
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+async function sendMessage() {
+  const message = input.value.trim();
+  if (!message || busy) return;
+
+  busy = true;
+  sendBtn.disabled = true;
+  sendBtn.style.opacity = ".5";
+
+  const welcome = document.getElementById("welcome");
+  if (welcome) welcome.remove();
+
+  input.value = "";
+  addMessage("YOU","user-name",message,true);
+
+  for (const member of members) {
+    const typing = showTyping(member);
+    await wait(1100);
+
+    typing.remove();
+    addMessage(
+      member.name,
+      member.className,
+      member.response(message)
+    );
+
+    await wait(350);
+  }
+
+  busy = false;
+  sendBtn.disabled = false;
+  sendBtn.style.opacity = "1";
+  input.focus();
+}
+
+function clearChat() {
+  if (busy) return;
+
+  chat.innerHTML = `
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">✦</div>
+      <h3>Welcome to Three Minds</h3>
+      <p>Start a conversation with your three AI members. This is currently a simulated prototype.</p>
+    </div>
+  `;
+}
+
+input.addEventListener("keydown",event => {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
 </body>
 </html>
