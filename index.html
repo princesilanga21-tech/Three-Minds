@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>THREE MINDS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      background: #182438;
+      border-bottom: 1px solid #304057;
+    }
+    header h1 { margin: 0; letter-spacing: 2px; }
+    header p { color: #9eacc2; margin-bottom: 0; }
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 18px;
+    }
+    .members {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .member {
+      flex: 1;
+      padding: 14px 5px;
+      text-align: center;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+    .chat {
+      min-height: 300px;
+      padding: 15px;
+      background: #182438;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+    .message {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      background: #293951;
+      overflow-wrap: anywhere;
+    }
+    .you { background: #344b82; }
+    .name { font-size: 13px; color: #aebfff; }
+    .composer { display: flex; gap: 8px; }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 14px;
+      border: 1px solid #43516a;
+      border-radius: 10px;
+      background: #182438;
+      color: white;
+    }
+    button {
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #6579e8;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>THREE MINDS</h1>
+    <p>Three AI Minds. One Conversation.</p>
+  </header>
+
+  <main>
+    <h3>YOUR AI MEMBERS</h3>
+    <div class="members">
+      <div class="member" style="background:#2457a6">ChatGPT</div>
+      <div class="member" style="background:#a45e3f">Claude</div>
+      <div class="member" style="background:#27836b">Gemini</div>
+    </div>
+
+    <div class="chat" id="chat">
+      <p style="color:#9eacc2">Welcome to your AI group chat!</p>
+    </div>
+
+    <div class="composer">
+      <input id="message" placeholder="Message the group...">
+      <button onclick="sendMessage()">SEND</button>
+    </div>
+  </main>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("message");
+      const chat = document.getElementById("chat");
+      const value = input.value.trim();
+
+      if (!value) return;
+
+      const safe = value.replace(/[&<>"']/g, c =>
+        ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])
+      );
+
+      chat.innerHTML += `
+        <div class="message you">
+          <div class="name">YOU</div>${safe}
+        </div>
+        <div class="message">
+          <div class="name">THREE MINDS</div>
+          Prototype message received! Real AI connections coming soon.
+        </div>
+      `;
+
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
